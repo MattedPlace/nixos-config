@@ -8,7 +8,8 @@
     {
       environment = {
         systemPackages = with pkgs; [
-        google-chrome
+          wpsoffice
+          google-chrome
           signal-desktop
           nautilus
           tuxtype
