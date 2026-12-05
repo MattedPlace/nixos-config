@@ -18,8 +18,12 @@
       config,
       lib,
       pkgs,
+      host,
       ...
     }:
+    let
+      isLaptop = host.name == "g15";
+    in
     {
       imports = [ inputs.niri-nix.homeModules.default ];
 
@@ -35,7 +39,7 @@
       '';
 
       home.packages = with pkgs; [
-        xwayland-satellite-unstable
+        stable.xwayland-satellite
         gtk4
         awww
         slurp
@@ -58,7 +62,7 @@
           PartOf = [ "graphical-session.target" ];
         };
         Service = {
-          ExecStart = "${pkgs.xwayland-satellite-unstable}/bin/xwayland-satellite :0";
+          ExecStart = "${pkgs.stable.xwayland-satellite}/bin/xwayland-satellite :0";
           Restart = "on-failure";
           RestartSec = "5s";
         };
@@ -90,7 +94,13 @@
           hotkey-overlay.skip-at-startup = [ ];
 
           prefer-no-csd = [ ];
-
+          output = lib.optionals isLaptop [
+            # Main Monitor
+            {
+              _args = [ "eDP-2" ];
+              variable-refresh-rate = [ ];
+            }
+          ];
           input = {
             keyboard.xkb.layout = "us";
             keyboard.numlock = true;

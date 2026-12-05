@@ -27,7 +27,7 @@
           ];
         };
         nvidia = {
-          modesetting.enable = true;
+          forceFullCompositionPipeline = true; # for tearing
           videoAcceleration = true;
           open = true;
           nvidiaSettings = true;
