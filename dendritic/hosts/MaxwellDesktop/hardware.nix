@@ -41,10 +41,11 @@
           "rcu_nocbs=0-11"
         ]; # Set processor.max_cstate to 5 to prevent random crashes
 
-        kernelPackages = pkgs.linuxPackages_6_18;
+        #kernelPackages = pkgs.linuxPackages_6_18;
+        kernelPackages = pkgs.linuxPackages_latest;
 
         extraModulePackages = [
-          config.boot.kernelPackages.rtl88x2bu
+          #config.boot.kernelPackages.rtl88x2bu
           #config.boot.kernelPackages.broadcom_sta
         ];
 
