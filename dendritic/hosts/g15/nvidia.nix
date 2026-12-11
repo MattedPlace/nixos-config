@@ -1,53 +1,54 @@
 {
   flake.modules.nixos.g15 =
     {
-      config,
-      lib,
       pkgs,
-      vars,
       ...
     }:
     {
-      boot = {
-        blacklistedKernelModules = [ "nouveau" ];
+      services.xserver.videoDrivers = [
+        "amdgpu"
+        "nvidia"
+      ];
+
+      environment.sessionVariables = {
+        GAMEMODERUNEXEC = "nvidia-offload";
       };
-      services = {
-        xserver.videoDrivers = [
-          "amdgpu"
-          "nvidia"
-        ];
-      };
+
       hardware = {
         graphics = {
           enable = true;
           enable32Bit = true;
           extraPackages = with pkgs; [
-            libva-vdpau-driver
-            libvdpau-va-gl
+            nvidia-vaapi-driver
           ];
         };
+
         nvidia = {
-          forceFullCompositionPipeline = true; # for tearing
-          videoAcceleration = true;
+          modesetting.enable = true;
           open = true;
           nvidiaSettings = true;
-          package = config.boot.kernelPackages.nvidiaPackages.production;
+          videoAcceleration = true;
+          forceFullCompositionPipeline = false;
+
+          powerManagement = {
+            enable = true;
+            # Keep false if you experience GPU clock-drop stutters; set true only for battery life
+            finegrained = false;
+          };
+
           prime = {
-            /*
-              offload = {
-                enable = true;
-                enableOffloadCmd = true;
-              };
-            */
-            sync.enable = true;
+            offload = {
+              enable = true;
+              enableOffloadCmd = true;
+            };
             amdgpuBusId = "PCI:6:0:0";
             nvidiaBusId = "PCI:1:0:0";
           };
-          powerManagement.enable = true;
         };
       };
+
       environment.systemPackages = with pkgs; [
-        nvtopPackages.nvidia # provide power usage graph
+        nvtopPackages.nvidia
       ];
     };
 }
