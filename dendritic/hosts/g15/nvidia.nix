@@ -29,6 +29,7 @@
           nvidiaSettings = true;
           videoAcceleration = true;
           forceFullCompositionPipeline = false;
+          branch = "bleeding_edge";
 
           powerManagement = {
             enable = true;
