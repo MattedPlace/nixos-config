@@ -10,9 +10,11 @@
         "nvidia"
       ];
 
-      environment.sessionVariables = {
-        GAMEMODERUNEXEC = "nvidia-offload";
-      };
+      /*
+        environment.sessionVariables = {
+          GAMEMODERUNEXEC = "nvidia-offload";
+        };
+      */
 
       hardware = {
         graphics = {
@@ -29,19 +31,21 @@
           nvidiaSettings = true;
           videoAcceleration = true;
           forceFullCompositionPipeline = false;
-          branch = "bleeding_edge";
-
+          branch = "stable";
           powerManagement = {
             enable = true;
             # Keep false if you experience GPU clock-drop stutters; set true only for battery life
-            finegrained = false;
+            #finegrained = true;
           };
 
           prime = {
-            offload = {
-              enable = true;
-              enableOffloadCmd = true;
-            };
+            /*
+              offload = {
+                enable = true;
+                enableOffloadCmd = true;
+              };
+            */
+            sync.enable = true;
             amdgpuBusId = "PCI:6:0:0";
             nvidiaBusId = "PCI:1:0:0";
           };
