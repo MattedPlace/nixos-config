@@ -1,8 +1,6 @@
 {
   flake.modules.nixos.hp =
-    { pkgs
-    , ...
-    }:
+    { pkgs, ... }:
     {
       services.xserver.videoDrivers = [
         "modesetting"
@@ -18,22 +16,25 @@
           enable = true;
           enable32Bit = true;
           extraPackages = with pkgs; [
-            intel-media-driver # VA-API (iHD) userspace
-            vpl-gpu-rt # oneVPL (QSV) runtime
+            intel-vaapi-driver # VA-API (i965) for Haswell/Broadwell iGPUs
+          ];
+          extraPackages32 = with pkgs.pkgsi686Linux; [
+            intel-vaapi-driver
           ];
         };
 
         nvidia = {
           modesetting.enable = true;
-          open = true;
+          open = false; # Required for Maxwell (GTX 860M)
           nvidiaSettings = true;
-          videoAcceleration = true;
+          videoAcceleration = false; # Let the Intel iGPU handle VA-API video decoding
           forceFullCompositionPipeline = false;
-          branch = "stable";
+          branch = "legacy_580";
+
           powerManagement = {
             enable = true;
-            # Keep false if you experience GPU clock-drop stutters; set true only for battery life
-            #finegrained = true;
+            # Keep false/commented: Maxwell does not support RTD3 fine-grained power management
+            # finegrained = true;
           };
 
           prime = {
@@ -41,7 +42,7 @@
               enable = true;
               enableOffloadCmd = true;
             };
-            intelBusId = "PCI:6:0:0";
+            intelBusId = "PCI:0:2:0";
             nvidiaBusId = "PCI:1:0:0";
           };
         };

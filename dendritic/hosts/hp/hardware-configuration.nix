@@ -15,6 +15,22 @@
       boot.initrd.kernelModules = [ ];
       boot.kernelModules = [ ];
       boot.extraModulePackages = [ ];
+
+      boot = {
+        # Boot options
+        loader = {
+          # EFI Boot
+          efi = {
+            canTouchEfiVariables = true;
+            efiSysMountPoint = "/boot/efi";
+          };
+          systemd-boot = {
+            enable = true;
+            configurationLimit = 5;
+          };
+          timeout = 5; # Grub auto select time
+        };
+      };
       services.udev.extraRules = ''
         ATTRS{name}=="*Touchscreen*", ENV{LIBINPUT_IGNORE_DEVICE}="1"
       '';

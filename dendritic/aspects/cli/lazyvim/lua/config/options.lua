@@ -6,6 +6,7 @@
 vim.opt.timeout = true
 vim.opt.timeoutlen = 300
 vim.opt.ttimeoutlen = 0 -- Remove delay for escape sequences
+vim.opt.clipboard = "unnamedplus"
 
 -- ── Alien HUD chrome ───────────────────────────────────────────────
 -- winborder (Neovim 0.11+) is the global default border for every floating
