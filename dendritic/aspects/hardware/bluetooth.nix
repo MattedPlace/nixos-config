@@ -18,9 +18,5 @@
           };
         };
       };
-
-      services = {
-        udev.extraRules = ''SUBSYSTEM=="usb", ATTRS{idVendor}=="8087", ATTRS{idProduct}=="0025", ATTR{authorized}="0" '';
-      };
     };
 }

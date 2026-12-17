@@ -28,6 +28,8 @@
       packages
       samba
 
+      antigravity
+
     ];
   };
 

@@ -10,16 +10,6 @@ let
     user.name = "Maxwell";
     state.version = "25.11";
     system = "x86_64-linux";
-    monitors = [
-      {
-        name = "HDMI-A-1";
-        w = "1920";
-        h = "1080";
-        refresh = "60";
-        x = "0";
-        y = "0";
-      }
-    ];
   };
 in
 {
@@ -40,7 +30,7 @@ in
           wayland.windowManager.niri.settings.output = [
             {
               _args = [ "HDMI-A-1" ];
-              mode = "1920x1080@120";
+              mode = "1920x1080@60";
               scale = 1.0;
             }
           ];

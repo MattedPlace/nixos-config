@@ -17,5 +17,19 @@
         };
       };
       systemd.services.NetworkManager-wait-online.enable = false;
+      networking.nftables.enable = true;
+      services.firewalld = {
+        enable = true;
+        settings.DefaultZone = "public";
+        zones = {
+          home = {
+            forward = true;
+            services = [
+              "samba-client"
+            ];
+          };
+        };
+      };
     };
+
 }
