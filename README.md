@@ -1,6 +1,6 @@
 # snowcrate
 
-My NixOS configuration, covering three machines: crate-desktop, crate-laptop, and crate-server (the last one still a work in progress, not deployed). Single user throughout (${config.host.user.name}).
+My NixOS configuration, covering three machines: desktop, g15 laptop, and hp laptop. Single user throughout (${config.host.user.name}).
 
 ## Layout
 
@@ -43,7 +43,6 @@ deploy crate-laptop --target ssh://nixos@localhost:<port>   # port is printed by
 
 `switch`, `test`, `update`, and their remote-build variants all pull the latest `master` before doing anything else, so a flake-lock-update PR that got merged since you last touched the repo is picked up automatically instead of silently sitting stale. There's also a systemd timer (`git-sync-check`, on crate-desktop and crate-laptop) that checks periodically and sends a desktop notification if the local checkout has fallen behind, independent of whether you're about to run a rebuild.
 
-`snowcrate-status` prints which git revision and which NixOS generation a machine is actually running, for when you want to check rather than assume.
 
 ## CI
 
