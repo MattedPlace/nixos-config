@@ -1,8 +1,6 @@
 {
   flake.modules.homeManager.mime =
     {
-      config,
-      lib,
       pkgs,
       ...
     }:
@@ -45,7 +43,7 @@
         desktopEntries.gmail = {
           name = "Gmail";
           icon = "mail-google";
-          exec = ''${pkgs.xdg-utils}/bin/xdg-open "https://google.com"'';
+          exec = ''xdg-open "https://mail.google.com/mail/?view=cm&fs=1&to=%u"'';
           mimeType = [ "x-scheme-handler/mailto" ];
         };
 

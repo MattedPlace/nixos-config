@@ -20,13 +20,11 @@
           lshw # Hardware Config
           nix-tree # Browse Nix Store
           pciutils # Manage PCI
-          ripgrep # Recursive Search
           smartmontools # Disk Health
           tldr # Helper
           trash-cli # Recycle Bin
           usbutils # Manage USB
           wget # Retriever
-          xdg-utils # Environment integration
 
           # Apps
           appimage-run # Runs AppImages on NixOS

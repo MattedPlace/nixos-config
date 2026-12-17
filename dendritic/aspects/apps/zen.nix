@@ -1,10 +1,6 @@
-{ inputs, config, ... }: {
-  flake.modules.nixos.zen = { config, ... }: {
-  };
-
+{ inputs, ... }: {
   flake.modules.homeManager.zen = { config, ... }: {
     imports = [ inputs.zen-browser.homeModules.default ];
-
     programs.zen-browser = {
       enable = true;
       profiles.${config.host.user.name} = {

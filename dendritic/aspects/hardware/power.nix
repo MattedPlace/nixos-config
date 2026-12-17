@@ -10,7 +10,7 @@
         percentageLow = 15;
         percentageCritical = 5;
         percentageAction = 3;
-        criticalPowerAction = "Hibernate"; # Ensure a swapfile/partition >= RAM size is configured
+        criticalPowerAction = "Suspend"; # Ensure a swapfile/partition >= RAM size is configured
       };
 
       auto-cpufreq = {

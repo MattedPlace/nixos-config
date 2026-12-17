@@ -6,7 +6,6 @@
       dms-greeter
 
       ytmusic
-      zen
 
       audio
 
