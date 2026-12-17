@@ -1,17 +1,16 @@
-{ config, ... }: {
-  flake.modules.nixos.power = { config, ... }: {
-    boot.kernelParams = [ "usbcore.autosuspend=-1" ];
+{
+  flake.modules.nixos.power = {
     services = {
+      # Ensure no conflicting power managers run alongside auto-cpufreq
       power-profiles-daemon.enable = false;
-      thermald.enable = false;
       tlp.enable = false;
       upower = {
         enable = true;
-        # Enable percentage-based notifications
+        usePercentageForPolicy = true; # Required for percentage-based actions to trigger reliably
         percentageLow = 15;
         percentageCritical = 5;
         percentageAction = 3;
-        criticalPowerAction = "Hibernate";
+        criticalPowerAction = "Hibernate"; # Ensure a swapfile/partition >= RAM size is configured
       };
 
       auto-cpufreq = {
@@ -19,15 +18,15 @@
         settings = {
           battery = {
             governor = "powersave";
-            turbo = "never";
             energy_performance_preference = "power";
-            cpu_energy_performance_policy = "power";
+            energy_perf_bias = "power"; # Replaces deprecated cpu_energy_performance_policy
+            turbo = "never";
           };
           charger = {
             governor = "performance";
-            turbo = "auto";
             energy_performance_preference = "performance";
-            cpu_energy_performance_policy = "performance";
+            energy_perf_bias = "performance";
+            turbo = "auto";
           };
         };
       };

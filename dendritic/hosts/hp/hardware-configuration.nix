@@ -3,15 +3,27 @@
 # to /etc/nixos/configuration.nix instead.
 {
   flake.modules.nixos.hp =
-    { config, lib, pkgs, modulesPath, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      modulesPath,
+      ...
+    }:
 
     {
-      imports =
-        [
-          (modulesPath + "/installer/scan/not-detected.nix")
-        ];
+      imports = [
+        (modulesPath + "/installer/scan/not-detected.nix")
+      ];
 
-      boot.initrd.availableKernelModules = [ "xhci_pci" "ehci_pci" "ahci" "usb_storage" "sd_mod" "rtsx_pci_sdmmc" ];
+      boot.initrd.availableKernelModules = [
+        "xhci_pci"
+        "ehci_pci"
+        "ahci"
+        "usb_storage"
+        "sd_mod"
+        "rtsx_pci_sdmmc"
+      ];
       boot.initrd.kernelModules = [ ];
       boot.kernelModules = [ ];
       boot.extraModulePackages = [ ];
@@ -34,18 +46,17 @@
       services.udev.extraRules = ''
         ATTRS{name}=="*Touchscreen*", ENV{LIBINPUT_IGNORE_DEVICE}="1"
       '';
+      services.thermald.enable = true;
 
-      fileSystems."/" =
-        {
-          device = "/dev/disk/by-uuid/18d1fc22-5f26-4792-aa4d-d9a566c3781e";
-          fsType = "ext4";
-        };
+      fileSystems."/" = {
+        device = "/dev/disk/by-uuid/18d1fc22-5f26-4792-aa4d-d9a566c3781e";
+        fsType = "ext4";
+      };
 
-      fileSystems."/boot/efi" =
-        {
-          device = "/dev/disk/by-uuid/751C-7F9C";
-          fsType = "vfat";
-        };
+      fileSystems."/boot/efi" = {
+        device = "/dev/disk/by-uuid/751C-7F9C";
+        fsType = "vfat";
+      };
 
       swapDevices = [ ];
 
