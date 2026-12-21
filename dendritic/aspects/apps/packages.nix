@@ -20,14 +20,10 @@
           lshw # Hardware Config
           nix-tree # Browse Nix Store
           pciutils # Manage PCI
-          smartmontools # Disk Health
           tldr # Helper
           trash-cli # Recycle Bin
           usbutils # Manage USB
           wget # Retriever
-
-          # Apps
-          appimage-run # Runs AppImages on NixOS
 
           # File Management
           file-roller # Archive Manager
@@ -35,6 +31,7 @@
           unzip # Zip Files
           unrar # Rar Files
           zip # Zip
+          baobab # disk usage analyazer
         ];
       };
     };

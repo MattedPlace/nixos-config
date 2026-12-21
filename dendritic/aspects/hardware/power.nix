@@ -10,6 +10,7 @@
         percentageLow = 15;
         percentageCritical = 5;
         percentageAction = 3;
+        allowRiskyCriticalPowerAction = true;
         criticalPowerAction = "Suspend"; # Ensure a swapfile/partition >= RAM size is configured
       };
 

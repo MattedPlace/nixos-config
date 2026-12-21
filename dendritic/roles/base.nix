@@ -38,6 +38,7 @@
 
       git
       mime
+      eza
 
       btop
       carapace

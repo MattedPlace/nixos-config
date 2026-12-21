@@ -1,8 +1,8 @@
-{ config, ... }: {
-  flake.modules.nixos.fish = { config, ... }: {
+{
+  flake.modules.nixos.fish = {
   };
 
-  flake.modules.homeManager.fish = { config, ... }: {
+  flake.modules.homeManager.fish = {
     programs.fish = {
       enable = true;
       interactiveShellInit = ''
