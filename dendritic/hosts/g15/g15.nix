@@ -20,7 +20,7 @@ in
       inputs.nixpkgs-xr.nixosModules.nixpkgs-xr
       self.modules.nixos.role-laptop
       self.modules.nixos.g15
-      self.modules.nixos.vr
+      #self.modules.nixos.vr //too laggy and difficult to troubleshoot - just use windows
       self.modules.nixos.plex
       self.modules.nixos.flatpak
     ];

@@ -1,7 +1,8 @@
 {
   flake.modules.nixos.antigravity = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
-      antigravity-cli
+      google-antigravity
+      google-antigravity-cli
       statix
       deadnix
       nixfmt

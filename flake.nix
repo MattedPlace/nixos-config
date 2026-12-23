@@ -81,6 +81,10 @@
     nix-flatpak = {
       url = "github:gmodena/nix-flatpak/?ref=latest";
     };
+    antigravity-nix = {
+      url = "github:jacopone/antigravity-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -113,6 +117,7 @@
               nvidia.acceptLicense = true;
             };
             overlays = [
+              inputs.antigravity-nix.overlays.default
               inputs.nur.overlays.default
               (final: prev: {
                 stable = import inputs.nixpkgs-stable {
