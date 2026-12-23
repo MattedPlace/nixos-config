@@ -34,7 +34,8 @@ in
           wayland.windowManager.niri.settings.output = [
             {
               _args = [ "eDP-2" ];
-              mode = "1920x1080@165";
+              mode = "1920x1080@160.000";
+              variable-refresh-rate = [ ];
               scale = 1.0;
             }
           ];

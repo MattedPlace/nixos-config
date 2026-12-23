@@ -18,12 +18,8 @@
       config,
       lib,
       pkgs,
-      host,
       ...
     }:
-    let
-      isLaptop = host.name == "g15";
-    in
     {
       imports = [ inputs.niri-nix.homeModules.default ];
 
@@ -94,13 +90,6 @@
           hotkey-overlay.skip-at-startup = [ ];
 
           prefer-no-csd = [ ];
-          output = lib.optionals isLaptop [
-            # Main Monitor
-            {
-              _args = [ "eDP-2" ];
-              variable-refresh-rate = [ ];
-            }
-          ];
           input = {
             keyboard.xkb.layout = "us";
             keyboard.numlock = true;
@@ -171,9 +160,6 @@
               match._props.namespace = "dms:blurwallpaper";
               place-within-backdrop = true;
             }
-          ];
-
-          window-rule = [
           ];
 
           binds =
