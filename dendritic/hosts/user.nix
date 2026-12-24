@@ -1,4 +1,4 @@
-{ config, ... }: {
+{
   flake.modules.nixos.user = { pkgs, config, ... }: {
     programs.fish.enable = true;
     security.sudo.wheelNeedsPassword = false;

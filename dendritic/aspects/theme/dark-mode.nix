@@ -4,7 +4,7 @@
 
 {
   flake.modules.homeManager.theme =
-    { lib, config, ... }:
+    { lib, ... }:
     let
       inherit (lib) mkDefault;
     in

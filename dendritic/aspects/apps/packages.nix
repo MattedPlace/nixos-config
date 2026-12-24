@@ -24,6 +24,7 @@
           trash-cli # Recycle Bin
           usbutils # Manage USB
           wget # Retriever
+          ripgrep # grep tool
 
           # File Management
           file-roller # Archive Manager

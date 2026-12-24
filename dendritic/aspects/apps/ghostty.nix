@@ -1,5 +1,5 @@
-{ config, ... }: {
-  flake.modules.homeManager.ghostty = { config, ... }: {
+{
+  flake.modules.homeManager.ghostty = {
     programs.ghostty = {
       enable = true;
       settings = {

@@ -1,5 +1,5 @@
-{...}: {
-  flake.modules.nixos.cliphist = {pkgs, ...}: {
-    environment.systemPackages = [pkgs.cliphist];
+{
+  flake.modules.nixos.cliphist = { pkgs, ... }: {
+    environment.systemPackages = [ pkgs.cliphist ];
   };
 }

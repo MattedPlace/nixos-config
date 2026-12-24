@@ -29,7 +29,6 @@
 
   flake.modules.homeManager.role-base =
     {
-      config,
       pkgs,
       host,
       lib,

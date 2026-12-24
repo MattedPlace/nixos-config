@@ -28,11 +28,6 @@ let
             description = "NixOS state version";
 
           };
-          darwin = mkOption {
-            type = types.int;
-            example = 4;
-            description = "Nix-Darwin state version";
-          };
         };
       };
     };
@@ -41,47 +36,6 @@ let
       type = types.str;
       example = "x86_64-linux";
       description = "System architecture";
-    };
-
-    monitors = mkOption {
-      description = "List of monitors and their configurations";
-      default = [ ];
-      type = types.listOf (
-        types.submodule {
-          options = {
-            name = mkOption {
-              type = types.str;
-              default = "DP-1";
-              description = "The name of the display interface";
-            };
-            w = mkOption {
-              type = types.str;
-              default = "1920";
-              description = "Resolution width";
-            };
-            h = mkOption {
-              type = types.str;
-              default = "1080";
-              description = "Resolution height";
-            };
-            refresh = mkOption {
-              type = types.str;
-              default = "60";
-              description = "Refresh rate in Hz";
-            };
-            x = mkOption {
-              type = types.str;
-              default = "0";
-              description = "X axis offset";
-            };
-            y = mkOption {
-              type = types.str;
-              default = "0";
-              description = "Y axis offset";
-            };
-          };
-        }
-      );
     };
 
     tools = mkOption {
@@ -106,12 +60,6 @@ let
       type = types.bool;
       default = false;
       description = "If NixOS";
-    };
-
-    isDarwin = mkOption {
-      type = types.bool;
-      default = false;
-      description = "If Darwin";
     };
 
     isHomeManager = mkOption {

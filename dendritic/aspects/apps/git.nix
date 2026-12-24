@@ -1,9 +1,9 @@
-{ config, ... }: {
-  flake.modules.nixos.git = { pkgs, config, ... }: {
+{
+  flake.modules.nixos.git = { pkgs, ... }: {
     environment.systemPackages = [ pkgs.git-crypt ];
   };
 
-  flake.modules.homeManager.git = { pkgs, config, ... }: {
+  flake.modules.homeManager.git = { pkgs, ... }: {
     home.packages = [ pkgs.lazygit ];
 
     programs.git = {

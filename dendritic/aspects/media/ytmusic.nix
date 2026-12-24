@@ -1,8 +1,5 @@
-{ config, ... }: {
-  flake.modules.nixos.ytmusic = { config, ... }: {
-  };
-
-  flake.modules.homeManager.ytmusic = { pkgs, config, ... }: {
+{
+  flake.modules.homeManager.ytmusic = { pkgs, ... }: {
     home.packages = [ pkgs.ytmdesktop ];
   };
 }

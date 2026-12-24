@@ -5,7 +5,7 @@
 
 {
   flake.modules.nixos.flatpak =
-    { pkgs, config, ... }:
+    { pkgs, ... }:
     {
       imports = [ inputs.nix-flatpak.nixosModules.nix-flatpak ];
       environment = {

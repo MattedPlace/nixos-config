@@ -1,7 +1,7 @@
-{...}: {
-  flake.modules.nixos.fonts = {pkgs, ...}: {
+{
+  flake.modules.nixos.fonts = { pkgs, ... }: {
     environment.variables.LOG_ICONS = "true";
-    environment.systemPackages = [pkgs.font-manager];
+    environment.systemPackages = [ pkgs.font-manager ];
 
     fonts = {
       enableDefaultPackages = false;
@@ -23,10 +23,19 @@
         nerd-fonts.jetbrains-mono
       ];
       fontconfig.defaultFonts = {
-        serif = ["Noto Serif" "Noto Color Emoji"];
-        sansSerif = ["Noto Sans" "Noto Color Emoji"];
-        monospace = ["JetBrainsMono Nerd Font" "Noto Color Emoji"];
-        emoji = ["Noto Color Emoji"];
+        serif = [
+          "Noto Serif"
+          "Noto Color Emoji"
+        ];
+        sansSerif = [
+          "Noto Sans"
+          "Noto Color Emoji"
+        ];
+        monospace = [
+          "JetBrainsMono Nerd Font"
+          "Noto Color Emoji"
+        ];
+        emoji = [ "Noto Color Emoji" ];
       };
     };
   };

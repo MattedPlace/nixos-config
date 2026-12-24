@@ -1,37 +1,30 @@
 { inputs, ... }: {
-  flake.modules.nixos.dms-shell =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
-    {
-      imports = [ inputs.dms-plugin-registry.nixosModules.default ];
+  flake.modules.nixos.dms-shell = {
+    imports = [ inputs.dms-plugin-registry.nixosModules.default ];
 
-      programs.dux-shell = {
-        enable = true;
-        plugins = {
-          #dankBatteryAlerts.enable = true;
-          webSearch.enable = true;
-          dankLauncherKeys.enable = true;
-          dankKDEConnect.enable = true;
-          nixMonitor.enable = true;
-        };
+    programs.dux-shell = {
+      enable = true;
+      plugins = {
+        #dankBatteryAlerts.enable = true;
+        webSearch.enable = true;
+        dankLauncherKeys.enable = true;
+        dankKDEConnect.enable = true;
+        nixMonitor.enable = true;
       };
-      programs = {
-        kdeconnect.enable = true;
-      };
-
     };
+    programs = {
+      kdeconnect.enable = true;
+    };
+
+  };
   flake.modules.homeManager.dms-shell =
     {
-      config,
       lib,
-    host,
+      host,
       ...
     }:
-    let isLaptop = host.name == "g15";
+    let
+      isLaptop = host.name == "g15";
     in
     {
       imports = [
@@ -44,14 +37,14 @@
         enable = true;
 
         settings = {
-        acMonitorTimeout = 0;
-        acLockTimeout = 600;
-        acSuspendTimeout = 1200;
-        acPostLockMonitorTimeout = 300;
-        batteryMonitorTimeout = 0;
-        batteryLockTimeout = 600;
-        batterySuspendTimeout = 1200;
-        batteryPostLockMonitorTimeout = 300;
+          acMonitorTimeout = 0;
+          acLockTimeout = 600;
+          acSuspendTimeout = 1200;
+          acPostLockMonitorTimeout = 300;
+          batteryMonitorTimeout = 0;
+          batteryLockTimeout = 600;
+          batterySuspendTimeout = 1200;
+          batteryPostLockMonitorTimeout = 300;
           useFahrenheit = true;
           theme = "dark";
           controlCenterWidgets = [
@@ -143,33 +136,35 @@
                 { id = "weather"; }
               ];
               openOnOverview = true;
-rightWidgets = [
-  { id = "systemTray"; }
-  { id = "clipboard"; }
-  { id = "cpuUsage"; }
-  { id = "memUsage"; }
-] ++ (lib.optionals isLaptop [
-  {
-    id = "battery";
-    batteryStyle = "solid";
-  }
-]) ++ [
-  {
-    id = "controlCenterButton";
-    showAudioIcon = true;
-    showAudioPercent = true;
-    showBatteryIcon = false;
-    showBluetoothIcon = true;
-    showBrightnessIcon = false;
-    showBrightnessPercent = false;
-    showNetworkIcon = true;
-    showMicIcon = false;
-    showMicPercent = false;
-    showScreenSharingIcon = false;
-    showDoNotDisturbIcon = false;
-    showIdleInhibitorIcon = false;
-  }
-];
+              rightWidgets = [
+                { id = "systemTray"; }
+                { id = "clipboard"; }
+                { id = "cpuUsage"; }
+                { id = "memUsage"; }
+              ]
+              ++ (lib.optionals isLaptop [
+                {
+                  id = "battery";
+                  batteryStyle = "solid";
+                }
+              ])
+              ++ [
+                {
+                  id = "controlCenterButton";
+                  showAudioIcon = true;
+                  showAudioPercent = true;
+                  showBatteryIcon = false;
+                  showBluetoothIcon = true;
+                  showBrightnessIcon = false;
+                  showBrightnessPercent = false;
+                  showNetworkIcon = true;
+                  showMicIcon = false;
+                  showMicPercent = false;
+                  showScreenSharingIcon = false;
+                  showDoNotDisturbIcon = false;
+                  showIdleInhibitorIcon = false;
+                }
+              ];
 
             }
           ];
@@ -181,7 +176,6 @@ rightWidgets = [
           isLightMode = false;
         };
       };
-
 
     };
 }

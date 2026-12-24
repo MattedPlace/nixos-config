@@ -1,5 +1,5 @@
-{ inputs, config, ... }: {
-  flake.modules.nixos.niri = { pkgs, config, ... }: {
+{ inputs, ... }: {
+  flake.modules.nixos.niri = { pkgs, ... }: {
     imports = [ inputs.niri-nix.nixosModules.default ];
 
     nixpkgs.overlays = [ inputs.niri-nix.overlays.niri-nix ];

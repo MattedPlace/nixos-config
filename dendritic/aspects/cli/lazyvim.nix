@@ -1,11 +1,10 @@
 # modules/lazyvim.nix
-{ inputs, config, ... }: {
+{ inputs, ... }: {
   # Contribute a reusable home-manager aspect
   flake.modules.homeManager.lazyvim =
     {
       lib,
       pkgs,
-      config,
       ...
     }:
     {

@@ -1,5 +1,5 @@
-{ lib, config, ... }: {
-  flake.modules.nixos.time = { config, ... }: {
+{ lib, ... }: {
+  flake.modules.nixos.time = {
     # Allow the timezone to be set dynamically
     time.timeZone = lib.mkDefault null; # or just remove any time.timeZone line
 

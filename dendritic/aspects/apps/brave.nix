@@ -1,7 +1,5 @@
-{ config, ... }: {
-  flake.modules.nixos.brave = { config, ... }: {
-  };
-  flake.modules.homeManager.brave = { config, pkgs, ... }: {
+{
+  flake.modules.homeManager.brave = { pkgs, ... }: {
     programs.brave = {
       enable = true;
       package = pkgs.master.brave-origin;

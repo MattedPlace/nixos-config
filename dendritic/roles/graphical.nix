@@ -1,17 +1,14 @@
-{ self, config, ... }: {
+{ self, ... }: {
   flake.modules.nixos.role-graphical = {
     imports = with self.modules.nixos; [
       niri
       dms-shell
       dms-greeter
 
-      ytmusic
-
       audio
 
       cliphist
       fonts
-      gvfs
       portals
       wlclipboard
       theme

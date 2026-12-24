@@ -1,4 +1,4 @@
-{ self, config, ... }: {
+{ self, ... }: {
   flake.modules.nixos.role-base = {
     # electron-40.10.5: pulled in by an Electron-based app (Vesktop and/or
     # Obsidian/ytmdesktop); remove once nixpkgs moves past this EOL version.
@@ -11,7 +11,6 @@
       fish
       #nvf
       #nixvim
-      zoxide
 
       print
       locale
@@ -20,7 +19,6 @@
       bluetooth
 
       nh
-      ripgrep
       systemd-manager
 
       avahi

@@ -1,8 +1,5 @@
-{ config, ... }: {
-  flake.modules.nixos.zoxide = { config, ... }: {
-  };
-
-  flake.modules.homeManager.zoxide = { config, ... }: {
+{
+  flake.modules.homeManager.zoxide = {
     programs.zoxide = {
       enable = true;
       options = [

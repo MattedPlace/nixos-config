@@ -1,4 +1,4 @@
-{ ... }: {
+{
   flake.modules.nixos.steam = { config, pkgs, ... }: {
     users.users.${config.host.user.name}.extraGroups = [
       "steamcmd"

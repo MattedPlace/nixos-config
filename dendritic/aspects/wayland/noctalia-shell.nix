@@ -1,8 +1,8 @@
-{ inputs, config, ... }: {
-  flake.modules.nixos.noctalia-shell = { config, ... }: {
+{ inputs, ... }: {
+  flake.modules.nixos.noctalia-shell = {
   };
 
-  flake.modules.homeManager.noctalia-shell = { config, ... }: {
+  flake.modules.homeManager.noctalia-shell = {
     imports = [ inputs.noctalia-shell.homeModules.default ];
 
     programs.noctalia = {

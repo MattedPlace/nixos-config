@@ -1,5 +1,5 @@
-{...}: {
-  flake.modules.nixos.systemd-manager = {pkgs, ...}: {
-    environment.systemPackages = [pkgs.systemd-manager-tui];
+{
+  flake.modules.nixos.systemd-manager = { pkgs, ... }: {
+    environment.systemPackages = [ pkgs.systemd-manager-tui ];
   };
 }

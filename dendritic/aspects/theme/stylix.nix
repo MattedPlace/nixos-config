@@ -5,7 +5,6 @@
 {
   flake.modules.nixos.theme =
     {
-      config,
       pkgs,
       lib,
       ...

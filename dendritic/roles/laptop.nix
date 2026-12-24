@@ -1,4 +1,4 @@
-{ self, config, ... }: {
+{ self, ... }: {
   flake.modules.nixos.role-laptop = {
     imports = with self.modules.nixos; [
       role-base

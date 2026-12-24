@@ -1,4 +1,4 @@
-{ config, ... }: {
+{
   flake.modules.nixos.nix-settings = { pkgs, config, ... }: {
     environment.systemPackages = [ pkgs.nix-prefetch-scripts ];
 

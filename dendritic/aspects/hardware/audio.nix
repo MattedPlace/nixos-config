@@ -1,4 +1,4 @@
-{ config, ... }: {
+{
   flake.modules.nixos.audio = { pkgs, config, ... }: {
     services.pipewire = {
       enable = true;

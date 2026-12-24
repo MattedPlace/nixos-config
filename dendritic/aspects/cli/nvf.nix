@@ -1,8 +1,5 @@
-{ inputs, config, ... }: {
-  flake.modules.nixos.nvf = { config, ... }: {
-  };
-
-  flake.modules.homeManager.nvf = { config, ... }: {
+{ inputs, ... }: {
+  flake.modules.homeManager.nvf = {
     imports = [ inputs.nvf.homeManagerModules.default ];
 
     programs.nvf = {
