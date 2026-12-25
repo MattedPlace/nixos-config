@@ -15,7 +15,6 @@
           tuxtype
           inputs.yt-x.packages.${pkgs.stdenv.hostPlatform.system}.default
 
-          coreutils # GNU Utilities
           killall # Process Killer
           lshw # Hardware Config
           nix-tree # Browse Nix Store

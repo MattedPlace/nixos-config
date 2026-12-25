@@ -33,7 +33,6 @@
 
           # Formatters
           prettier
-          alejandra
           nixfmt
           python313Packages.black
           python313Packages.isort
@@ -44,16 +43,12 @@
           git
           lazygit
           tree-sitter
-          curl
           unzip
           wget
           gcc
-          libuv
-          unibilium
           python313Packages.tomlkit
 
           statix
-          codeium
         ];
       };
       home.activation.blinkCmpWritable = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

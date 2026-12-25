@@ -36,7 +36,6 @@
 
       home.packages = with pkgs; [
         stable.xwayland-satellite
-        gtk4
         awww
         slurp
         grim

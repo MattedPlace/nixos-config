@@ -21,26 +21,6 @@
         "type": "github"
       }
     },
-    "artcraft": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797855430,
-        "narHash": "sha256-r33UUCe4DxpBrrFwFYidkO192IoEoDFATIN3OyZ/4TY=",
-        "owner": "ipeglin",
-        "repo": "artcraft-nix",
-        "rev": "e6503f31dec5b7689e58d5c9fc1311bc857f6373",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ipeglin",
-        "repo": "artcraft-nix",
-        "type": "github"
-      }
-    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -169,31 +149,6 @@
         "type": "github"
       }
     },
-    "dux-greeter": {
-      "inputs": {
-        "dank-qml-common": [
-          "dms",
-          "dank-qml-common"
-        ],
-        "dux-qt-runtime": "dux-qt-runtime_2",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798062934,
-        "narHash": "sha256-SdEEt5vmCFSC3/tVidBa4gWdW4it0/zOEVcg4J9Es8U=",
-        "owner": "duxlabs-dev",
-        "repo": "dux-greeter",
-        "rev": "ce1cd4a3574a953670a843cc2be93e3466b01700",
-        "type": "github"
-      },
-      "original": {
-        "owner": "duxlabs-dev",
-        "repo": "dux-greeter",
-        "type": "github"
-      }
-    },
     "dux-qt-runtime": {
       "inputs": {
         "nixpkgs": [
@@ -207,27 +162,6 @@
         "owner": "duxlabs-dev",
         "repo": "dux-qt-runtime",
         "rev": "f87837a7af6e4307d8e806c6887276d23563dd79",
-        "type": "github"
-      },
-      "original": {
-        "owner": "duxlabs-dev",
-        "repo": "dux-qt-runtime",
-        "type": "github"
-      }
-    },
-    "dux-qt-runtime_2": {
-      "inputs": {
-        "nixpkgs": [
-          "dux-greeter",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798051100,
-        "narHash": "sha256-Hp8aSri1aXXCFnMkrheGRt4J62c41v9gkvIY3I44hrk=",
-        "owner": "duxlabs-dev",
-        "repo": "dux-qt-runtime",
-        "rev": "16ff512e4de005d316f14459e805cf7732adb83d",
         "type": "github"
       },
       "original": {
@@ -651,25 +585,6 @@
         "type": "github"
       }
     },
-    "nixos-hardware": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_2"
-      },
-      "locked": {
-        "lastModified": 1797933450,
-        "narHash": "sha256-xjuiIqhOLyxfK163UxnnctDbedzKKRkDQzD9FY74Fig=",
-        "owner": "NixOS",
-        "repo": "nixos-hardware",
-        "rev": "aad6797258890a23f1199530403b552d09c75ac6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "master",
-        "repo": "nixos-hardware",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796840808,
@@ -760,19 +675,6 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797333387,
-        "narHash": "sha256-Tc0WyYoS6/KxHqm+f/ooxVXN+gkCKskTbI52wMeiFdI=",
-        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143173.0e38b80e8995/nixexprs.tar.xz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
-      }
-    },
-    "nixpkgs_3": {
-      "locked": {
         "lastModified": 1797493581,
         "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
         "owner": "NixOS",
@@ -787,7 +689,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_3": {
       "locked": {
         "lastModified": 1771043024,
         "narHash": "sha256-O1XDr7EWbRp+kHrNNgLWgIrB0/US5wvw9K6RERWAj6I=",
@@ -966,10 +868,8 @@
     "root": {
       "inputs": {
         "antigravity-nix": "antigravity-nix",
-        "artcraft": "artcraft",
         "dms": "dms",
         "dms-plugin-registry": "dms-plugin-registry",
-        "dux-greeter": "dux-greeter",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
@@ -977,8 +877,7 @@
         "niri-nix": "niri-nix",
         "nix-flatpak": "nix-flatpak",
         "nix-index-database": "nix-index-database",
-        "nixos-hardware": "nixos-hardware",
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": "nixpkgs_2",
         "nixpkgs-master": "nixpkgs-master",
         "nixpkgs-stable": "nixpkgs-stable",
         "nixpkgs-xr": "nixpkgs-xr",
@@ -1265,7 +1164,7 @@
     "zig": {
       "inputs": {
         "flake-compat": "flake-compat_4",
-        "nixpkgs": "nixpkgs_4",
+        "nixpkgs": "nixpkgs_3",
         "systems": "systems_7"
       },
       "locked": {

@@ -22,19 +22,6 @@
 
       # Combine all home.* attributes into a single block
       home = {
-        packages = with pkgs; [
-          # Qt theming packages
-          libsForQt5.qtstyleplugin-kvantum
-          qt6Packages.qtstyleplugin-kvantum
-          adwaita-qt6
-          qt6Packages.qt6ct
-
-          # KDE/Breeze theming packages (breeze supports both Qt5 and Qt6)
-          # Note: breeze-icons removed to avoid conflict with the Stylix-installed
-          # icon theme (papirus-icon-theme, see modules/desktop/stylix-theme.nix)
-          kdePackages.breeze
-        ];
-
         # KDE globals configuration for dark mode
         # This ensures KDE applications use dark theme even outside Plasma
         # source, not readFile: reading a built package's output is

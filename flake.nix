@@ -20,7 +20,6 @@
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nvf = {
       url = "github:NotAShelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -28,13 +27,6 @@
     dms = {
       url = "github:duxlabs-dev/dux-shell/stable";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    dux-greeter = {
-      url = "github:duxlabs-dev/dux-greeter";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        dank-qml-common.follows = "dms/dank-qml-common";
-      };
     };
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
@@ -74,10 +66,6 @@
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    artcraft = {
-      url = "github:ipeglin/artcraft-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nix-flatpak = {
       url = "github:gmodena/nix-flatpak/?ref=latest";
     };
@@ -101,8 +89,6 @@
       ];
       perSystem =
         {
-          config,
-          pkgs,
           system,
           ...
         }:
@@ -116,7 +102,7 @@
             overlays = [
               inputs.antigravity-nix.overlays.default
               inputs.nur.overlays.default
-              (final: prev: {
+              (_final: prev: {
                 stable = import inputs.nixpkgs-stable {
                   system = prev.stdenv.hostPlatform.system;
                   config.allowUnfree = true;
