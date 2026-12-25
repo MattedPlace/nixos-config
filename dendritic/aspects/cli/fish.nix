@@ -30,7 +30,7 @@
         glg = "git log --oneline --graph --decorate -20";
         lv = "nvim";
         lazyvim = "nvim";
-        nix-fmt = "prettier";
+        nix-fmt = "nixfmt";
         py-fmt = "black";
         py-isort = "isort";
         js-fmt = "prettier --write";

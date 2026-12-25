@@ -14,12 +14,12 @@ return {
           settings = {
             nixd = {
               formatting = {
-                command = { "alejandra" },
+                command = { "nixfmt" },
                 timeout_ms = 5000,
               },
               options = (function()
                 local host = vim.fn.hostname()
-                local flake = '(builtins.getFlake ("git+file://" + toString /home/${config.host.user.name}/nixos-config))'
+                local flake = '(builtins.getFlake ("git+file://" + toString ' .. (vim.env.NH_FLAKE or (vim.env.HOME .. "/nixos-config")) .. '))'
                 return {
                   enable = true,
                   target = { "all" },

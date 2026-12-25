@@ -3,12 +3,12 @@
     environment.systemPackages = [ pkgs.nix-prefetch-scripts ];
 
     nix = {
-      extraOptions = ''
-        experimental-features = nix-command flakes
-        keep-outputs          = true
-        keep-derivations      = true
-      '';
       settings = {
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+        keep-derivations = true;
         http-connections = 50;
         connect-timeout = 5;
         warn-dirty = false;
@@ -43,12 +43,6 @@
           "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
           "niri-nix.cachix.org-1:SvFtqpDcf7Sm1SMJdby1/+Y+6f3Yt3/3PMcSTKPJNJ0="
         ];
-      };
-
-      gc = {
-        automatic = false;
-        dates = "weekly";
-        options = "--delete-older-than 7d";
       };
 
       optimise = {

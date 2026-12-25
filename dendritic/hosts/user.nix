@@ -24,8 +24,6 @@
 
     services.gnome.gnome-keyring.enable = true;
 
-    security.pam.services.gnomekey.enableGnomeKeyring = true;
-
     /*
       home-manager.users.${config.host.user.name} = {
         xdg.desktopEntries.gnome-control-center = {

@@ -3,10 +3,12 @@
   inputs,
   ...
 }: let
+  flakeNixvim = config.flake.modules.editors.nixvim;
+
   nixvimConfig = pkgs: {
     enable = true;
     nixpkgs.pkgs = pkgs;
-    imports = [config.flake.modules.editors.nixvim];
+    imports = [ flakeNixvim ];
   };
 
   packages = pkgs:
@@ -47,7 +49,7 @@
     };
   };
 in {
-  flake.modules.nixos.nixvim = {pkgs, ...}: {
+  flake.modules.nixos.nixvim = { config, pkgs, ... }: {
     imports = [
       inputs.nixvim.nixosModules.nixvim
     ];

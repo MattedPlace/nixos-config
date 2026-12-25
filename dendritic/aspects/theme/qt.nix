@@ -10,12 +10,7 @@
         enable = true;
         platformTheme = {
           name = lib.mkForce "qtct";
-          package = lib.mkForce (pkgs.qt6Packages.qt6ct);
-        };
-        # Set Breeze dark style for consistent KDE/Qt dark mode
-        style = {
-          name = lib.mkForce "breeze";
-          package = lib.mkForce pkgs.kdePackages.breeze;
+          package = lib.mkForce pkgs.qt6Packages.qt6ct;
         };
       };
 

@@ -1,6 +1,5 @@
 {
-  flake.modules.nixos.nh = { pkgs, ... }: {
-    environment.systemPackages = [ pkgs.nh ];
+  flake.modules.nixos.nh = {
     programs.nh = {
       enable = true;
       clean.enable = true;

@@ -2,7 +2,7 @@
 #  Media Services: Plex, Torrenting and Automation
 #
 {
-  flake.modules.nixos.plex = { pkgs, config, ... }: {
+  flake.modules.nixos.plex = { pkgs, ... }: {
     nixpkgs.overlays = [ (import ../../../overlays/plex) ];
     services = {
       /*
@@ -56,7 +56,6 @@
 
     # Additional packages for debugging and monitoring
     environment.systemPackages = with pkgs; [
-      curl
       jq
     ];
 
@@ -107,12 +106,3 @@
     };
   };
 }
-# literally can't be bothered anymore with user permissions.
-# So everything with root, add permissions 775 with group users in radarr and sonarr
-# (Under Media Management - Show Advanced | Under Subtitles)
-# Radarr & Sonarr: chmod 775
-# Bazarr: chmod 664
-# Prowlarr should just work
-# Deluge:
-#   Connection Manager: localhost:58846
-#   Preferences: Change download folder and enable Plugins-label

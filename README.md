@@ -1,6 +1,6 @@
 # snowcrate
 
-My NixOS configuration, covering three machines: desktop, g15 (laptop), and hp (laptop). Single user throughout (${config.host.user.name}).
+My NixOS configuration, covering three machines: desktop, g15 (laptop), and hp (laptop). Single user throughout (`Maxwell`).
 
 ## Layout
 
