@@ -23,8 +23,7 @@
       };
       configHome = "/home/${config.host.user.name}";
       logs = {
-        save = true;
-        path = "/tmp/dms-greeter.log";
+        save = false;
       };
     };
 

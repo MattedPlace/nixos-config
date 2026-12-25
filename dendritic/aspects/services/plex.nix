@@ -26,7 +26,7 @@
       */
       prowlarr = {
         enable = true;
-        openFirewall = true;
+        openFirewall = false;
       };
       deluge = {
         package = pkgs.deluge;
@@ -34,7 +34,7 @@
         web.enable = true;
         group = "plex";
         openFirewall = true;
-        web.openFirewall = true;
+        web.openFirewall = false;
       };
       plex = {
         package = pkgs.custom-plex;
@@ -48,7 +48,7 @@
       enable = true;
 
       # Network configuration
-      openFirewall = true; # Open port 8191 automatically
+      openFirewall = false;
 
       # Service configuration
       package = pkgs.flaresolverr;
@@ -64,7 +64,7 @@
     systemd.services.flaresolverr = {
       # Override environment variables for the built-in service
       environment = {
-        HOST = "0.0.0.0"; # Bind to all interfaces
+        HOST = "127.0.0.1"; # Bind to localhost only (used by Prowlarr)
         PORT = "8191"; # Default port
         LOG_LEVEL = "info"; # Logging level
         LOG_HTML = "false"; # Don't log HTML content
@@ -74,9 +74,8 @@
         HEADLESS = "true"; # Run in headless mode
         BROWSER_TIMEOUT = "40000"; # 40 second browser timeout
 
-        # Chrome optimization flags
-        CHROME_ARGS = "--no-sandbox --disable-dev-shm-usage --disable-gpu --disable-extensions --disable-plugins --memory-pressure-off --max_old_space_size=4096";
-        CHROME_NO_SANDBOX = "true";
+        # Chrome optimization flags (keep Chromium sandbox enabled)
+        CHROME_ARGS = "--disable-dev-shm-usage --disable-gpu --disable-extensions --disable-plugins --memory-pressure-off --max_old_space_size=4096";
         DISPLAY = ":99";
       };
 
@@ -87,20 +86,15 @@
         CPUQuota = "200%";
         TasksMax = 1024;
 
-        # Additional security hardening
+        # Additional security hardening (upstream unit already configures
+        # DynamicUser, PrivateUsers, and RestrictNamespaces = ["net" "pid" "user"])
         PrivateDevices = true;
         ProtectHostname = true;
         ProtectClock = true;
         ProtectKernelLogs = true;
         ProtectProc = "invisible";
         ProcSubset = "pid";
-        RestrictNamespaces = true;
         SystemCallArchitectures = "native";
-
-        # Performance tuning for P510
-        CPUSchedulingPolicy = 1; # SCHED_FIFO
-        CPUSchedulingPriority = 10;
-        Nice = -5;
 
         # I/O optimization
         IOSchedulingClass = 2;

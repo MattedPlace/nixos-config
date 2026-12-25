@@ -6,8 +6,8 @@
         gtk-tabs-location = "hidden";
         font-size = "10";
         scrollback-limit = "10_000";
-        clipboard-read = "allow";
-        clipboard-paste-protection = "false";
+        clipboard-read = "ask";
+        clipboard-paste-protection = "true";
         window-decoration = "false";
         window-padding-x = "6";
         window-padding-y = "6";

@@ -38,6 +38,7 @@
           systemd-boot = {
             enable = true;
             configurationLimit = 5;
+            editor = false;
           };
           timeout = 5; # Grub auto select time
         };
@@ -56,8 +57,8 @@
         device = "/dev/disk/by-uuid/751C-7F9C";
         fsType = "vfat";
         options = [
-          "fmask=0022"
-          "dmask=0022"
+          "fmask=0077"
+          "dmask=0077"
         ];
       };
 

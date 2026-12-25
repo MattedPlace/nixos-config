@@ -111,9 +111,6 @@
             inherit system;
             config = {
               allowUnfree = true;
-              permittedInsecurePackages = [
-                "sidequest-1.4.1"
-              ];
               nvidia.acceptLicense = true;
             };
             overlays = [

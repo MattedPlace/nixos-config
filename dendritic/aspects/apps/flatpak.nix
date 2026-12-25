@@ -36,8 +36,6 @@
               ];
               sockets = [
                 "wayland"
-                "x11"
-                "fallback-x11"
               ];
             };
           };

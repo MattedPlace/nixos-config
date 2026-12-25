@@ -9,12 +9,9 @@
       home = "/home/${config.host.user.name}";
       group = "users";
       shell = pkgs.fish;
-      hashedPassword = "$6$9tzoSh9pK86/o/9U$ogDndtEZtWiyjS0gkJDI6j2d1sEBiBAkaX8U66Om8YTPKnhPag/bdRAjiyAC8.WtholwXkasnKTcgGLEJPfD21";
       extraGroups = [
         "wheel"
         "video"
-        "audio"
-        "camera"
         "networkmanager"
         "lp"
         "scanner"
