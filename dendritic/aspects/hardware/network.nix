@@ -41,9 +41,17 @@
           home = {
             forward = true;
             services = [
-              "samba-client"
+              "samba-smbd"
             ];
             ports = [
+              {
+                port = 445; # samba
+                protocol = "tcp";
+              }
+              {
+                port = 9696; # prowlar
+                protocol = "tcp";
+              }
               {
                 port = 32400;
                 protocol = "tcp";

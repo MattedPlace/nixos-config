@@ -2,107 +2,115 @@
 #  Media Services: Plex, Torrenting and Automation
 #
 {
-  flake.modules.nixos.plex = { pkgs, ... }: {
-    nixpkgs.overlays = [ (import ../../../overlays/plex) ];
-    services = {
-      /*
-        radarr = {
-        enable = true;
-        group = "plex";
-        openFirewall = true;
+  flake.modules.nixos.plex =
+    { pkgs, ... }:
+    let
+      prowlarrEnv = pkgs.writeText "prowlarr.env" ''
+        PROWLARR__SERVER__ALLOWEDHOSTS=*
+      '';
+    in
+    {
+      nixpkgs.overlays = [ (import ../../../overlays/plex) ];
+      services = {
+        /*
+          radarr = {
+          enable = true;
+          group = "plex";
+          openFirewall = true;
+          };
+          sonarr = {
+          enable = true;
+          user = "root";
+          group = "users";
+          openFirewall = true;
+          };
+          bazarr = {
+          enable = true;
+          user = "root";
+          group = "users";
+          openFirewall = true;
+          };
+        */
+        prowlarr = {
+          enable = true;
+          openFirewall = false;
+          environmentFiles = [ prowlarrEnv ];
         };
-        sonarr = {
-        enable = true;
-        user = "root";
-        group = "users";
-        openFirewall = true;
+        deluge = {
+          package = pkgs.deluge;
+          enable = true;
+          web.enable = true;
+          group = "plex";
+          openFirewall = true;
+          web.openFirewall = false;
         };
-        bazarr = {
-        enable = true;
-        user = "root";
-        group = "users";
-        openFirewall = true;
+        plex = {
+          package = pkgs.custom-plex;
+          enable = true;
+          openFirewall = true;
+          user = "plex";
+          group = "plex";
         };
-      */
-      prowlarr = {
+      };
+      services.flaresolverr = {
         enable = true;
+
+        # Network configuration
         openFirewall = false;
+
+        # Service configuration
+        package = pkgs.flaresolverr;
       };
-      deluge = {
-        package = pkgs.deluge;
-        enable = true;
-        web.enable = true;
-        group = "plex";
-        openFirewall = true;
-        web.openFirewall = false;
-      };
-      plex = {
-        package = pkgs.custom-plex;
-        enable = true;
-        openFirewall = true;
-        user = "plex";
-        group = "plex";
+
+      # Additional packages for debugging and monitoring
+      environment.systemPackages = with pkgs; [
+        jq
+      ];
+
+      # Optional: Custom service configuration overrides
+      systemd.services.flaresolverr = {
+        # Override environment variables for the built-in service
+        environment = {
+          HOST = "127.0.0.1"; # Bind to localhost only (used by Prowlarr)
+          PORT = "8191"; # Default port
+          LOG_LEVEL = "info"; # Logging level
+          LOG_HTML = "false"; # Don't log HTML content
+          CAPTCHA_SOLVER = "none"; # Disable CAPTCHA solver
+          TEST_URL = "https://www.google.com"; # Test URL
+          SESSION_TTL = "600000"; # 10 minutes session timeout
+          HEADLESS = "true"; # Run in headless mode
+          BROWSER_TIMEOUT = "40000"; # 40 second browser timeout
+
+          # Chrome optimization flags (keep Chromium sandbox enabled)
+          CHROME_ARGS = "--disable-dev-shm-usage --disable-gpu --disable-extensions --disable-plugins --memory-pressure-off --max_old_space_size=4096";
+          DISPLAY = ":99";
+        };
+
+        # Additional service configuration
+        serviceConfig = {
+          # Resource limits
+          MemoryMax = "2G";
+          CPUQuota = "200%";
+          TasksMax = 1024;
+
+          # Additional security hardening (upstream unit already configures
+          # DynamicUser, PrivateUsers, and RestrictNamespaces = ["net" "pid" "user"])
+          PrivateDevices = true;
+          ProtectHostname = true;
+          ProtectClock = true;
+          ProtectKernelLogs = true;
+          ProtectProc = "invisible";
+          ProcSubset = "pid";
+          SystemCallArchitectures = "native";
+
+          # I/O optimization
+          IOSchedulingClass = 2;
+          IOSchedulingPriority = 4;
+        };
+
+        # Ensure service starts after network
+        wants = [ "network-online.target" ];
+        after = [ "network-online.target" ];
       };
     };
-    services.flaresolverr = {
-      enable = true;
-
-      # Network configuration
-      openFirewall = false;
-
-      # Service configuration
-      package = pkgs.flaresolverr;
-    };
-
-    # Additional packages for debugging and monitoring
-    environment.systemPackages = with pkgs; [
-      jq
-    ];
-
-    # Optional: Custom service configuration overrides
-    systemd.services.flaresolverr = {
-      # Override environment variables for the built-in service
-      environment = {
-        HOST = "127.0.0.1"; # Bind to localhost only (used by Prowlarr)
-        PORT = "8191"; # Default port
-        LOG_LEVEL = "info"; # Logging level
-        LOG_HTML = "false"; # Don't log HTML content
-        CAPTCHA_SOLVER = "none"; # Disable CAPTCHA solver
-        TEST_URL = "https://www.google.com"; # Test URL
-        SESSION_TTL = "600000"; # 10 minutes session timeout
-        HEADLESS = "true"; # Run in headless mode
-        BROWSER_TIMEOUT = "40000"; # 40 second browser timeout
-
-        # Chrome optimization flags (keep Chromium sandbox enabled)
-        CHROME_ARGS = "--disable-dev-shm-usage --disable-gpu --disable-extensions --disable-plugins --memory-pressure-off --max_old_space_size=4096";
-        DISPLAY = ":99";
-      };
-
-      # Additional service configuration
-      serviceConfig = {
-        # Resource limits
-        MemoryMax = "2G";
-        CPUQuota = "200%";
-        TasksMax = 1024;
-
-        # Additional security hardening (upstream unit already configures
-        # DynamicUser, PrivateUsers, and RestrictNamespaces = ["net" "pid" "user"])
-        PrivateDevices = true;
-        ProtectHostname = true;
-        ProtectClock = true;
-        ProtectKernelLogs = true;
-        ProtectProc = "invisible";
-        ProcSubset = "pid";
-        SystemCallArchitectures = "native";
-
-        # I/O optimization
-        IOSchedulingClass = 2;
-        IOSchedulingPriority = 4;
-      };
-
-      # Ensure service starts after network
-      wants = [ "network-online.target" ];
-      after = [ "network-online.target" ];
-    };
-  };
 }
