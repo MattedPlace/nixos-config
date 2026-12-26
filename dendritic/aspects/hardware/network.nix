@@ -14,6 +14,22 @@
         networkmanager = {
           enable = true;
           plugins = with pkgs; [ networkmanager-openvpn ];
+          ensureProfiles = {
+            profiles = {
+              "Bill Wi the Science Fi" = {
+                connection = {
+                  id = "Bill Wi the Science Fi";
+                  type = "wifi";
+                  zone = "home";
+                };
+                wifi = {
+                  mode = "infrastructure";
+                  ssid = "Bill Wi the Science Fi";
+                };
+              };
+            };
+          };
+
         };
       };
       systemd.services.NetworkManager-wait-online.enable = false;
@@ -27,9 +43,31 @@
             services = [
               "samba-client"
             ];
+            ports = [
+              {
+                port = 32400;
+                protocol = "tcp";
+              } # Plex Media Server
+              {
+                port = 32410;
+                protocol = "udp";
+              } # GDM local discovery
+              {
+                port = 32412;
+                protocol = "udp";
+              }
+              {
+                port = 32413;
+                protocol = "udp";
+              }
+              {
+                port = 32414;
+                protocol = "udp";
+              }
+            ];
           };
         };
       };
-    };
 
+    };
 }
