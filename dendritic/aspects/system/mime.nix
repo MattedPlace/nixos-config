@@ -11,12 +11,10 @@
           enable = true;
           defaultApplications = {
             "image/jpeg" = [
-              "image-roll.desktop"
-              "feh.desktop"
+              "qimgv.desktop"
             ];
             "image/png" = [
-              "image-roll.desktop"
-              "feh.desktop"
+              "qimgv.desktop"
             ];
             "text/plain" = [ "nvim-ghostty.desktop" ];
             "text/html" = [ "nvim-ghostty.desktop" ];

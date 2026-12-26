@@ -51,6 +51,10 @@
             condition = "mime ^application/json";
             command = ''nvim -- "$@"'';
           }
+          {
+            condition = "mime ^image, has qimgv, flag f";
+            command = ''qimgv -- "$@"'';
+          }
         ];
       };
     };

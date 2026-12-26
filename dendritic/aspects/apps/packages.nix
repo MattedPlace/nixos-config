@@ -24,6 +24,7 @@
           usbutils # Manage USB
           wget # Retriever
           ripgrep # grep tool
+          qimgv # image viewer
 
           # File Management
           file-roller # Archive Manager

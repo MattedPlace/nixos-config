@@ -15,6 +15,7 @@
         "networkmanager"
         "lp"
         "scanner"
+        "plex"
       ];
     };
     environment.systemPackages = with pkgs; [
