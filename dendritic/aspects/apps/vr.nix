@@ -9,7 +9,6 @@
       environment.systemPackages = with pkgs; [
         #        wayvr # Desktop VR
         android-tools # ADB for VR
-        monado-vulkan-layers # potentially helps with stutter
         #custom-xrizer
         #sidequest
         #gnirehtet

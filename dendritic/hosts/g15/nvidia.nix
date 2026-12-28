@@ -53,7 +53,7 @@
       };
 
       environment.systemPackages = with pkgs; [
-        nvtop
+        nvitop
       ];
     };
 }
