@@ -1,6 +1,6 @@
 {
   flake.modules.editors.nixvim =
-    { pkgs, config, ... }:
+    { pkgs, ... }:
     let
       livesvelte = pkgs.stdenv.mkDerivation {
         name = "livesvelte";

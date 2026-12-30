@@ -1,6 +1,6 @@
 {
   flake.modules.editors.nixvim =
-    { pkgs, lib, config, ... }:
+    { pkgs, ... }:
     {
       extraPlugins = [
         (pkgs.vimUtils.buildVimPlugin rec {

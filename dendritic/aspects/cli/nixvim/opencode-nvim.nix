@@ -1,5 +1,5 @@
 {
-  flake.modules.editors.nixvim = {lib, ...}: {
+  flake.modules.editors.nixvim = {
     plugins = {
       snacks.enable = true;
       opencode = {

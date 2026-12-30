@@ -10,7 +10,5 @@
 ## Safety & Verification
 - NEVER run `sudo`, `nixos-rebuild switch`, `nh os switch`, or `nh os boot`.
 - Always verify NixOS and Home Manager option names using the `nixos` MCP tools before writing or editing them.
-- After making changes, run `statix check .` and `deadnix .` to catch anti-patterns and unused arguments.
-- Validate that at least one host evaluates and build cleanly using:
-  `nh os build -H hp .`
+- Validate that ONLY ONE host evaluates and build cleanly using: `nh os build -H g15 .`
 

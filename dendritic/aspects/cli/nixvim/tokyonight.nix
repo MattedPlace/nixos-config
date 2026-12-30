@@ -1,13 +1,11 @@
 {
-  flake.modules.editors.nixvim =
-    { pkgs, config, ... }:
-    {
-      colorschemes.tokyonight = {
-        enable = true;
-        settings = {
-          style = "night";
-          transparent = true;
-        };
+  flake.modules.editors.nixvim = {
+    colorschemes.tokyonight = {
+      enable = true;
+      settings = {
+        style = "night";
+        transparent = true;
       };
     };
+  };
 }

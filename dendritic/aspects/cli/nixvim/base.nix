@@ -1,6 +1,6 @@
 {
   flake.modules.editors.nixvim =
-    { lib, pkgs, config, ... }:
+    { lib, pkgs, ... }:
     {
       enableMan = false;
       viAlias = true;
