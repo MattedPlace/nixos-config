@@ -49,6 +49,7 @@
           python313Packages.tomlkit
 
           statix
+          deadnix
         ];
       };
       home.activation.blinkCmpWritable = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
