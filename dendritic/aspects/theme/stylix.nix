@@ -13,6 +13,17 @@
       imports = [
         inputs.stylix.nixosModules.stylix
       ];
+      # river-classic: Stylix (unstable) writes `wayland.windowManager.river-classic`,
+      # which does not exist in Home Manager release-26.11 (still named `river`).
+      # The module system checks option existence even when the target is disabled,
+      # so disable the module itself until Home Manager renames the option.
+      home-manager.sharedModules = [
+        {
+          disabledModules = [
+            "${inputs.stylix}/modules/river-classic/hm.nix"
+          ];
+        }
+      ];
       stylix = {
         enable = true;
 
