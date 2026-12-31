@@ -1,7 +1,6 @@
 { inputs, ... }: {
   flake.modules.nixos.dms-shell = {
     imports = [ inputs.dms-plugin-registry.nixosModules.default ];
-
     programs.dux-shell = {
       enable = true;
       plugins = {
@@ -15,7 +14,6 @@
     programs = {
       kdeconnect.enable = true;
     };
-
   };
   flake.modules.homeManager.dms-shell =
     {
@@ -30,12 +28,9 @@
       imports = [
         inputs.dms.homeModules.dank-material-shell
       ];
-
       stylix.targets.dank-material-shell.enable = true;
-
       programs.dank-material-shell = {
         enable = true;
-
         settings = {
           acMonitorTimeout = 0;
           acLockTimeout = 600;
@@ -165,13 +160,10 @@
                   showIdleInhibitorIcon = false;
                 }
               ];
-
             }
           ];
           dynamicTheming = false;
-
         };
-
         session = {
           isLightMode = false;
         };

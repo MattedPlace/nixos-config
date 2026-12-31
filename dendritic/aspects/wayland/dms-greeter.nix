@@ -2,7 +2,6 @@
   flake.modules.nixos.dms-greeter = { config, ... }: {
     # Defaults to the uwsm-managed session over the plain "niri" entry.
     services.displayManager.defaultSession = "niri-uwsm";
-
     services.displayManager.dux-greeter = {
       enable = true;
       compositor = {
@@ -15,7 +14,6 @@
                   }
               }
           }
-
           hotkey-overlay {
               skip-at-startup
           }
@@ -26,7 +24,6 @@
         save = false;
       };
     };
-
     environment.etc."dms-greeter/config.toml".text = ''
       default_user = "${config.host.user.name}"
     '';

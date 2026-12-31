@@ -35,7 +35,7 @@
       '';
 
       home.packages = with pkgs; [
-        stable.xwayland-satellite
+        xwayland-satellite
         awww
         slurp
         grim
@@ -57,7 +57,7 @@
           PartOf = [ "graphical-session.target" ];
         };
         Service = {
-          ExecStart = "${pkgs.stable.xwayland-satellite}/bin/xwayland-satellite :0";
+          ExecStart = "${pkgs.xwayland-satellite}/bin/xwayland-satellite :0";
           Restart = "on-failure";
           RestartSec = "5s";
         };

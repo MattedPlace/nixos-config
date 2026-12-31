@@ -79,7 +79,6 @@
           light = "Papirus-Light";
         };
         targets = {
-          # Silences upstream Stylix rename warning for river -> river-classic.
           chromium.enable = false;
           # kmscon: stylix's kmscon target still sets the removed-in-nixpkgs-50
           # `services.kmscon.fonts` option, which now fails the build. We don't

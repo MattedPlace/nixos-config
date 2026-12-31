@@ -8,8 +8,10 @@
       environment = {
         systemPackages = with pkgs; [
           anki
-          zoom-us
         ];
+      };
+      programs = {
+        zoom-us.enable = true;
       };
     };
 }

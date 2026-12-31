@@ -9,8 +9,6 @@
       inherit (lib) mkDefault;
     in
     {
-      # Silences upstream Stylix rename warning for river -> river-classic.
-      stylix.targets.river.enable = false;
 
       # GTK dark mode enforcement - the critical part for dark mode
       gtk = {
